@@ -82,3 +82,9 @@ CodeAlpha_SimpleEcommerceStore/
 - [ ] Push this code to a GitHub repo named `CodeAlpha_SimpleEcommerceStore`
 - [ ] Record a short video walkthrough and post on LinkedIn, tagging @CodeAlpha
 - [ ] Submit via the official CodeAlpha submission form
+
+## 👩‍💻 Author
+
+**Rukhsana Kanwal**
+Computer Engineering Student
+CodeAlpha Full Stack Development Intern
