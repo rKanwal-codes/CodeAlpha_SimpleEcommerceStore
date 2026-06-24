@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeAlpha | Product Details</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">🛍️ My E-Commerce Store</a>
+  <div class="links" id="navLinks"></div>
+</nav>
+
+<div class="container">
+  <a href="index.html">&larr; Back to products</a>
+  <div id="detail" style="margin-top:16px;">Loading...</div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id");
+
+  fetch(`${API_BASE}/products/${productId}`)
+    .then((res) => {
+      if (!res.ok) throw new Error("Product not found");
+      return res.json();
+    })
+    .then((product) => {
+      document.getElementById("detail").innerHTML = `
+        <div class="detail-wrap">
+          <img src="${product.image}" alt="${product.name}" />
+          <div class="detail-info">
+            <h1>${product.name}</h1>
+            <p>${product.description}</p>
+            <div class="price">Rs ${product.price.toLocaleString()}</div>
+            <p>In stock: ${product.stock}</p>
+            <div class="qty-row">
+              <label for="qty">Quantity:</label>
+              <input type="number" id="qty" value="1" min="1" max="${product.stock}" />
+            </div>
+            <button class="primary" id="addBtn">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("addBtn").onclick = () => {
+        const qty = parseInt(document.getElementById("qty").value) || 1;
+        addToCart(product, qty);
+        alert(`${product.name} (x${qty}) added to cart!`);
+      };
+    })
+    .catch((err) => {
+      document.getElementById("detail").innerHTML = "Product not found.";
+      console.error(err);
+    });
+</script>
+
+</body>
+</html>

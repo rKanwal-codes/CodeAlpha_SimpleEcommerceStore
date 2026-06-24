@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeAlpha | My Orders</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">🛍️ My E-Commerce Store</a>
+  <div class="links" id="navLinks"></div>
+</nav>
+
+<div class="container">
+  <h1>My Orders</h1>
+  <div id="ordersArea">Loading...</div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  if (!isLoggedIn()) {
+    window.location.href = "login.html";
+  } else {
+    fetch(`${API_BASE}/orders/my`, {
+      headers: { Authorization: `Bearer ${getToken()}` }
+    })
+      .then((res) => res.json())
+      .then((orders) => {
+        const area = document.getElementById("ordersArea");
+        if (!orders.length) {
+          area.innerHTML = "<p>You haven't placed any orders yet. <a href='index.html'>Start shopping</a>.</p>";
+          return;
+        }
+        area.innerHTML = orders
+          .slice()
+          .reverse()
+          .map(
+            (order) => `
+            <div class="order-card">
+              <strong>Order #${order.id}</strong> &mdash; <span class="status">${order.status}</span>
+              <p>${new Date(order.createdAt).toLocaleString()}</p>
+              <ul>
+                ${order.items.map((i) => `<li>${i.name} x ${i.quantity} — Rs ${i.lineTotal.toLocaleString()}</li>`).join("")}
+              </ul>
+              <strong>Total: Rs ${order.total.toLocaleString()}</strong>
+            </div>
+          `
+          )
+          .join("");
+      })
+      .catch((err) => {
+        document.getElementById("ordersArea").innerHTML = "Failed to load orders.";
+        console.error(err);
+      });
+  }
+</script>
+
+</body>
+</html>

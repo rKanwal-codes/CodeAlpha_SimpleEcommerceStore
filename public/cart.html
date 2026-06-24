@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeAlpha | Your Cart</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">🛍️ My E-Commerce Store</a>
+  <div class="links" id="navLinks"></div>
+</nav>
+
+<div class="container">
+  <h1>Your Cart</h1>
+  <div id="cartArea"></div>
+  <p id="checkoutMsg" class="success"></p>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function renderCart() {
+    const cart = getCart();
+    const area = document.getElementById("cartArea");
+
+    if (!cart.length) {
+      area.innerHTML = "<p>Your cart is empty. <a href='index.html'>Go shopping</a>.</p>";
+      return;
+    }
+
+    let total = 0;
+    let rows = "";
+    cart.forEach((item) => {
+      const lineTotal = item.price * item.quantity;
+      total += lineTotal;
+      rows += `
+        <tr>
+          <td>${item.name}</td>
+          <td>Rs ${item.price.toLocaleString()}</td>
+          <td>${item.quantity}</td>
+          <td>Rs ${lineTotal.toLocaleString()}</td>
+          <td><button class="remove-btn" data-id="${item.id}">Remove</button></td>
+        </tr>
+      `;
+    });
+
+    area.innerHTML = `
+      <table>
+        <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="cart-total">Total: Rs ${total.toLocaleString()}</div>
+      <br>
+      <button class="primary" id="checkoutBtn">Proceed to Checkout</button>
+    `;
+
+    area.querySelectorAll(".remove-btn").forEach((btn) => {
+      btn.onclick = () => {
+        removeFromCart(parseInt(btn.dataset.id));
+        renderCart();
+      };
+    });
+
+    document.getElementById("checkoutBtn").onclick = checkout;
+  }
+
+  function checkout() {
+    const msg = document.getElementById("checkoutMsg");
+    msg.className = "error";
+
+    if (!isLoggedIn()) {
+      msg.textContent = "Please log in to place an order.";
+      setTimeout(() => (window.location.href = "login.html"), 1200);
+      return;
+    }
+
+    const cart = getCart();
+    if (!cart.length) return;
+
+    const items = cart.map((i) => ({ productId: i.id, quantity: i.quantity }));
+
+    fetch(`${API_BASE}/orders`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${getToken()}`
+      },
+      body: JSON.stringify({ items })
+    })
+      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+      .then(({ ok, data }) => {
+        if (!ok) throw new Error(data.error || "Checkout failed");
+        clearCart();
+        msg.className = "success";
+        msg.textContent = `Order #${data.order.id} placed successfully! Total: Rs ${data.order.total.toLocaleString()}`;
+        renderCart();
+        renderNav();
+      })
+      .catch((err) => {
+        msg.className = "error";
+        msg.textContent = err.message;
+      });
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>

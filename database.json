@@ -1,0 +1,53 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Mobile Phone",
+      "price": 20000,
+      "description": "A reliable smartphone with a 6.5-inch display, 128GB storage, and a long-lasting battery.",
+      "image": "https://via.placeholder.com/300x200?text=Mobile",
+      "stock": 15
+    },
+    {
+      "id": 2,
+      "name": "Laptop",
+      "price": 80000,
+      "description": "Lightweight laptop with 8GB RAM, 512GB SSD, perfect for work and study.",
+      "image": "https://via.placeholder.com/300x200?text=Laptop",
+      "stock": 8
+    },
+    {
+      "id": 3,
+      "name": "Headphones",
+      "price": 3000,
+      "description": "Over-ear wireless headphones with noise cancellation and 20-hour battery life.",
+      "image": "https://via.placeholder.com/300x200?text=Headphones",
+      "stock": 30
+    },
+    {
+      "id": 4,
+      "name": "Smart Watch",
+      "price": 6500,
+      "description": "Fitness tracker with heart-rate monitor, sleep tracking, and notifications.",
+      "image": "https://via.placeholder.com/300x200?text=Smart+Watch",
+      "stock": 20
+    },
+    {
+      "id": 5,
+      "name": "Bluetooth Speaker",
+      "price": 4500,
+      "description": "Portable speaker with deep bass and 10 hours of playback on a single charge.",
+      "image": "https://via.placeholder.com/300x200?text=Speaker",
+      "stock": 18
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Rukhsana Kanwal",
+      "email": "rukhsanakanwal059@gmail.com",
+      "password": "$2a$10$wgdkpmLB5DTM4gNRwWTNJOJdGVEIthcfAurEXXJTA4nMM/GZbnM22"
+    }
+  ],
+  "orders": []
+}
